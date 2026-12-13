@@ -71,11 +71,11 @@ def pawprint(d, cx, cy, size, angle_deg, fill):
     def rot(dx, dy):
         return cx + dx * ca - dy * sa, cy + dx * sa + dy * ca
 
-    pad = [rot(size * math.cos(t), size * 0.82 * math.sin(t))
+    pad = [rot(size * 1.05 * math.cos(t), size * 0.8 * math.sin(t))
            for t in [i * math.pi / 24 for i in range(48)]]
     poly(d, pad, fill)
-    for dx, dy, r in [(-0.95, -0.95, 0.34), (-0.34, -1.25, 0.38),
-                      (0.34, -1.25, 0.38), (0.95, -0.95, 0.34)]:
+    for dx, dy, r in [(-0.82, -0.78, 0.27), (-0.28, -1.02, 0.30),
+                      (0.28, -1.02, 0.30), (0.82, -0.78, 0.27)]:
         tx, ty = rot(dx * size, dy * size)
         circle(d, tx, ty, r * size, fill)
 
@@ -171,9 +171,10 @@ def draw_scene():
              (cx + 126, 888)], FUR)
     ellipse(d, cx, 574, 110, 64, FUR)
     ellipse(d, cx, 884, 130, 40, FUR)
-    poly(d, [(cx - 60, 598), (cx + 60, 598), (cx + 38, 838),
-             (cx - 38, 838)], CREAM)                     # chest bib
+    poly(d, [(cx - 60, 598), (cx + 60, 598), (cx + 38, 826),
+             (cx - 38, 826)], CREAM)                     # chest bib
     ellipse(d, cx, 598, 60, 28, CREAM)
+    ellipse(d, cx, 826, 38, 22, CREAM)
     for sx, sy in [(cx - 110, 646), (cx - 116, 706), (cx + 110, 646),
                    (cx + 116, 706)]:
         line(d, [(sx, sy), (sx + (26 if sx < cx else -26), sy + 12)],
@@ -253,15 +254,12 @@ def draw_scene():
 
     # ---- THE CLUE: frosting pawprints, cake -> cat's feet ----------------
     # drawn last, in the foreground on the rug, big enough for a thumbnail
-    trail = [(428, 896, 34, 82), (508, 946, 36, 98), (584, 902, 36, 78),
-             (650, 950, 38, 96)]
+    trail = [(452, 912, 30, 64), (532, 954, 31, 82), (606, 916, 31, 62)]
     for px, py, size, ang in trail:
         pawprint(d, px, py, size, ang, FROSTING)
     # final print half under the planted paw, frosting squelching out
-    ellipse(d, cx - 57, 902, 52, 20, FROSTING)
-    ellipse(d, cx - 57, 890, 42, 18, FUR)
-    for tx in (cx - 76, cx - 57, cx - 38):
-        line(d, [(tx, 880), (tx, 896)], FUR_DARK, 5)
+    ellipse(d, cx - 57, 904, 54, 20, FROSTING)
+    ellipse(d, cx - 57, 890, 42, 19, FUR)
 
     return img.resize((1024, 1024), Image.LANCZOS)
 
